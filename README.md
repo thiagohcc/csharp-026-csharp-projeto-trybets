@@ -47,7 +47,9 @@ Neste projeto, verificamos se você é capaz de:
 
 - Serão 4 dias de projeto.
 
-- Data para entrega final do projeto:`[atualizar]` - 14:00h`.
+- Data para entrega no prazo regular: `13/09/2023 - 14:00h`.
+  
+- Data para entrega final do projeto: `22/09/2023 - 14:00h`.
 
 </details>
 
