@@ -20,6 +20,7 @@ public class UserController : Controller
     public IActionResult Post([FromBody] User user)
     {
        throw new NotImplementedException();
+    //    STARTING PROJECT
     }
 
     [HttpPost("login")]
