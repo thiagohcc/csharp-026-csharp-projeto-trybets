@@ -27,10 +27,10 @@ public class UserRepository : IUserRepository
     }
     public User Login(AuthDTORequest login)
     {
-        var user = _context.Users.First(u => u.Email == login.Email);
-        if (user.Password != login.Password || user == null) {
+        var user = _context.Users.Where(u => u.Email == login.Email);
+        if (user.First().Password != login.Password || user.Count() == 0) {
             throw new Exception("Authentication failed");
         }
-        return user;
+        return user.FirstOrDefault();
     }
 }
