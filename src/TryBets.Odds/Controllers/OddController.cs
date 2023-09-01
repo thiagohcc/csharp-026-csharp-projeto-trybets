@@ -20,6 +20,14 @@ public class OddController : Controller
 
     public IActionResult Patch(int MatchId, int TeamId, string BetValue)
     {
-        throw new NotImplementedException();
+        try
+        {
+            var oddsUpdated = _repository.Patch(MatchId, TeamId, BetValue);
+            return Ok(oddsUpdated);
+        }
+        catch
+        {
+            return BadRequest();
+        }
     }
 }
