@@ -11,6 +11,8 @@ public class OddService : IOddService
 
     public async Task<object> UpdateOdd(int MatchId, int TeamId, decimal BetValue)
     {
-        throw new NotImplementedException();
+        var resultEndPoint = await _client.GetAsync($"http://localhost:5504/{MatchId}/{TeamId}/{BetValue}");
+        var match = await resultEndPoint.Content.ReadAsStringAsync();
+        return match;
     }
 }
