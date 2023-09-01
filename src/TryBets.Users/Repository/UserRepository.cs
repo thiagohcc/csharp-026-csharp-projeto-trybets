@@ -18,6 +18,7 @@ public class UserRepository : IUserRepository
             throw new Exception("E-mail already used");
         }
         var userCreated = _context.Users.Add(user);
+        _context.SaveChanges();
         return new User{
             Name = userCreated.Entity.Name,
             Email = userCreated.Entity.Email,
