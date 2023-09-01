@@ -13,8 +13,8 @@ public class UserRepository : IUserRepository
 
     public User Post(User user)
     {
-        var userExists = _context.Users.First(u => u.Email == user.Email);
-        if (userExists.Email != user.Email) {
+        var userExists = _context.Users.Where(u => u.Email == user.Email);
+        if (userExists.Count() > 0) {
             throw new Exception("E-mail already used");
         }
         var userCreated = _context.Users.Add(user);
