@@ -19,13 +19,35 @@ public class UserController : Controller
     [HttpPost("signup")]
     public IActionResult Post([FromBody] User user)
     {
-       throw new NotImplementedException();
-    //    STARTING PROJECT
+        try
+        {
+            var userCreated = _repository.Post(user);
+            var token = new TokenManager().Generate(user);
+            return Created("", new AuthDTOResponse{
+                Token = token
+            });
+
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     [HttpPost("login")]
     public IActionResult Login([FromBody] AuthDTORequest login)
     {
-        throw new NotImplementedException();
+        try
+        {
+            var user = _repository.Login(login);
+            var token = new TokenManager().Generate(user);
+            return Ok(new AuthDTOResponse{
+                Token = token
+            });
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 }

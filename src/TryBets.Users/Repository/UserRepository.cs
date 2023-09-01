@@ -13,10 +13,23 @@ public class UserRepository : IUserRepository
 
     public User Post(User user)
     {
-        throw new NotImplementedException();
+        var userExists = _context.Users.First(u => u.Email == user.Email);
+        if (userExists.Email != user.Email) {
+            throw new Exception("E-mail already used");
+        }
+        var userCreated = _context.Users.Add(user);
+        return new User{
+            Name = userCreated.Entity.Name,
+            Email = userCreated.Entity.Email,
+            Password = userCreated.Entity.Password
+        };
     }
     public User Login(AuthDTORequest login)
     {
-       throw new NotImplementedException();
+        var user = _context.Users.First(u => u.Email == login.Email);
+        if (user.Password != login.Password || user == null) {
+            throw new Exception("Authentication failed");
+        }
+        return user;
     }
 }
